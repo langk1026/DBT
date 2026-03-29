@@ -1,0 +1,28 @@
+name: 'dbt_payment_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'payment_analytics'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Global model defaults
+models:
+  dbt_payment_analytics:
+    # Core models for payment analytics
+    +materialized: table
+    +schema: public
+
+vars:
+  s3_bucket: "s3://your-data-lake-bucket"
+  payment_start_date: "2023-01-01"
